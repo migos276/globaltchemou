@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Tchemou | Digital Solutions & Design For All</title>
+    <meta name="description" content="Solutions digitales complètes au Cameroun : Web, Mobile, IA, Design & Marketing.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+    <!-- Iconify -->
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#1E5CA8',
+                            dark: '#003366',
+                            cyan: '#00D4FF',
+                            green: '#00FF99',
+                            bg: '#0A0A1F',
+                        }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 20s linear infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A1F; }
+        ::-webkit-scrollbar-thumb { background: #1E5CA8; border-radius: 4px; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(0, 212, 255, 0.3);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0, 212, 255, 0.1);
+        }
+
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-line-fill {
+            height: 0%;
+            transition: height 2s ease-out;
+        }
+        .timeline-line-fill.is-visible {
+            height: 100%;
+        }
+
+        #globe-container {
+            perspective: 1000px;
+            overflow: hidden;
+        }
+        
+        .noise-bg {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Card stack styles */
+        .card-stack-item {
+            position: absolute;
+            inset: 0;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        opacity 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        z-index 0s;
+        }
+
+        .card-stack-item[data-pos="0"] {
+            transform: translateY(0px) scale(1);
+            z-index: 30;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .card-stack-item[data-pos="1"] {
+            transform: translateY(20px) scale(0.95);
+            z-index: 20;
+            opacity: 0.8;
+            pointer-events: none;
+            cursor: pointer;
+        }
+        .card-stack-item[data-pos="2"] {
+            transform: translateY(38px) scale(0.90);
+            z-index: 10;
+            opacity: 0.55;
+            pointer-events: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-brand-bg text-slate-300 font-sans antialiased selection:bg-brand-cyan selection:text-brand-dark overflow-x-hidden">
+
+    <!-- Header -->
+    <header x-data="{ mobileMenuOpen: false, scrolled: false }" @scroll.window="scrolled = (window.pageYOffset > 20)" :class="scrolled ? 'bg-brand-bg/80 backdrop-blur-md border-b border-white/5' : 'bg-transparent border-b border-transparent'" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center text-white">
+                    <iconify-icon icon="solar:globus-linear" width="20" stroke-width="1.5"></iconify-icon>
+                </div>
+                <span class="text-lg font-display font-semibold tracking-tight text-white group-hover:text-brand-cyan transition-colors">
+                    GLOBAL TCHEMOU
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#services" class="hover:text-white transition-colors">Solutions</a>
+                <a href="#process" class="hover:text-white transition-colors">Process</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Tarifs</a>
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contact" class="group relative px-5 py-2.5 rounded-full bg-white/5 text-sm font-medium text-white border border-white/10 hover:border-brand-cyan/50 hover:bg-brand-cyan/10 transition-all overflow-hidden">
+                    <span class="relative z-10 flex items-center gap-2">
+                        Démarrer un projet
+                        <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                    </span>
+                    <div class="absolute inset-0 bg-gradient-to-r from-brand-cyan/20 to-brand-green/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </a>
+            </div>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-white">
+                <iconify-icon :icon="mobileMenuOpen ? 'solar:close-circle-linear' : 'solar:hamburger-menu-linear'" width="28"></iconify-icon>
+            </button>
+        </div>
+
+        <div x-show="mobileMenuOpen" class="md:hidden absolute top-20 left-0 w-full bg-brand-bg border-b border-white/10 p-6 flex flex-col gap-4 shadow-2xl z-50">
+            <a href="#services" @click="mobileMenuOpen = false" class="text-lg font-medium text-white">Solutions</a>
+            <a href="#process" @click="mobileMenuOpen = false" class="text-lg font-medium text-white">Process</a>
+            <a href="#pricing" @click="mobileMenuOpen = false" class="text-lg font-medium text-white">Tarifs</a>
+            <a href="#contact" @click="mobileMenuOpen = false" class="mt-4 w-full text-center py-3 rounded-xl bg-brand-blue text-white font-medium">Démarrer un projet</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden min-h-[90vh] flex flex-col justify-center">
+            
+            <div id="globe-container" class="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-brand-blue/20 rounded-full blur-[80px] md:blur-[120px] mix-blend-screen"></div>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] bg-brand-cyan/10 rounded-full blur-[60px] animate-pulse"></div>
+                <canvas id="globeCanvas" class="relative z-10 opacity-70"></canvas>
+                <div class="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-brand-bg via-brand-bg/90 to-transparent z-20"></div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-6 text-center relative z-20">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-brand-cyan mb-8 backdrop-blur-sm animate-pulse">
+                    <span class="w-2 h-2 rounded-full bg-brand-green shadow-[0_0_10px_#00FF99]"></span>
+                    Digital Solutions & Design For All
+                </div>
+
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-display font-semibold text-white tracking-tight leading-[1.1] mb-6 drop-shadow-2xl">
+                    Votre vision digitale <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-green">deviens realite</span>
+                </h1>
+
+                <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow-lg">
+                    Solutions tech complètes pour PME et particuliers au Cameroun. 
+                    Site web, Apps, IA & Marketing à prix accessibles.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-brand-bg font-semibold hover:bg-brand-cyan transition-colors flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                        Démarrer maintenant
+                        <iconify-icon icon="solar:rocket-linear" width="20" stroke-width="2"></iconify-icon>
+                    </a>
+                    <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full border border-white/20 text-white font-medium hover:bg-white/5 backdrop-blur-sm transition-colors flex items-center justify-center gap-2">
+                        Découvrir les offres
+                    </a>
+                </div>
+
+                <div class="mt-20 pt-10 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto backdrop-blur-sm bg-brand-bg/20 rounded-2xl p-6">
+                    <div>
+                        <div class="text-3xl font-display font-semibold text-white">150+</div>
+                        <div class="text-sm text-slate-400">Projets Réalisés</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display font-semibold text-white">100%</div>
+                        <div class="text-sm text-slate-400">Solutions Locales</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display font-semibold text-white">-40%</div>
+                        <div class="text-sm text-slate-400">Coûts vs Marché</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display font-semibold text-white">24/7</div>
+                        <div class="text-sm text-slate-400">Support Client</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack Scroller -->
+        <section class="py-10 border-y border-white/5 bg-white/[0.02] relative z-20">
+            <div class="relative flex overflow-x-hidden group">
+                <div class="animate-[scroll_40s_linear_infinite] whitespace-nowrap flex gap-16 items-center px-8">
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:react"></iconify-icon> React</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:vue"></iconify-icon> Vue.js</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:angular-icon"></iconify-icon> Angular</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:nextjs-icon"></iconify-icon> Next.js</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:tailwindcss-icon"></iconify-icon> Tailwind</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:vitejs"></iconify-icon> Vite</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:python"></iconify-icon> Python</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:django-icon"></iconify-icon> Django</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:nodejs-icon"></iconify-icon> Node.js</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:fastapi"></iconify-icon> FastAPI</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:express"></iconify-icon> Express</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:flutter"></iconify-icon> Flutter</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:react"></iconify-icon> React Native</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:postgresql"></iconify-icon> PostgreSQL</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:mongodb-icon"></iconify-icon> MongoDB</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:mysql"></iconify-icon> MySQL</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:firebase"></iconify-icon> Firebase</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:openai-icon"></iconify-icon> OpenAI</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:tensorflow"></iconify-icon> TensorFlow</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:pytorch-icon"></iconify-icon> PyTorch</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:aws"></iconify-icon> AWS</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:google-cloud"></iconify-icon> Google Cloud</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:docker-icon"></iconify-icon> Docker</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:figma"></iconify-icon> Figma</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:stripe"></iconify-icon> Stripe</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="mdi:cellphone-nfc"></iconify-icon> Mobile Money</span>
+                    <!-- Duplicate for infinite scroll -->
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:react"></iconify-icon> React</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:vue"></iconify-icon> Vue.js</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:angular-icon"></iconify-icon> Angular</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:nextjs-icon"></iconify-icon> Next.js</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:tailwindcss-icon"></iconify-icon> Tailwind</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:vitejs"></iconify-icon> Vite</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:python"></iconify-icon> Python</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:django-icon"></iconify-icon> Django</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:nodejs-icon"></iconify-icon> Node.js</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:flutter"></iconify-icon> Flutter</span>
+                    <span class="flex items-center gap-2 text-xl font-semibold text-slate-400"><iconify-icon icon="logos:openai-icon"></iconify-icon> OpenAI</span>
+                </div>
+            </div>
+        </section>
+
+<!-- =====================================================
+     SECTION: Les défis du numérique — CARTES ÉTALÉES HORIZONTALEMENT
+     ===================================================== -->
+<section class="py-24 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6">
+        <!-- Section Header -->
+        <div class="mb-16 md:text-center max-w-3xl mx-auto reveal-item">
+            <h2 class="text-3xl md:text-5xl font-display font-semibold text-white tracking-tight mb-6">
+                Les défis du numérique <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-slate-200 to-slate-500">au Cameroun</span>
+            </h2>
+            <p class="text-slate-400 text-lg">Nous transformons les obstacles locaux en opportunités de croissance.</p>
+        </div>
+
+        <!-- Cartes étalées horizontalement -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+            
+            <!-- CARD 1 — Rouge : Visibilité Limitée -->
+            <div class="group relative reveal-item" style="transition-delay: 100ms;">
+                <div class="absolute inset-0 bg-gradient-to-b from-red-500/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-2xl pointer-events-none"></div>
+                <div class="relative h-full bg-[#0A0A1F] border border-red-500/30 p-8 lg:p-10 rounded-3xl hover:border-red-500/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-2xl hover:transform hover:-translate-y-2">
+                    <div class="absolute inset-0 noise-bg"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-500 mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <iconify-icon icon="solar:graph-down-linear" width="36" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl lg:text-3xl font-display font-medium text-white mb-4">Visibilité Limitée</h3>
+                        <p class="text-slate-400 leading-relaxed text-base">70% des PME locales n'ont aucune présence en ligne, perdant une part de marché colossale face à la concurrence internationale.</p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-2 text-red-400 text-sm font-medium relative z-10">
+                        <iconify-icon icon="solar:danger-circle-linear"></iconify-icon> Risque critique
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2 — Jaune : Coûts Prohibitifs -->
+            <div class="group relative reveal-item" style="transition-delay: 200ms;">
+                <div class="absolute inset-0 bg-gradient-to-b from-yellow-500/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-2xl pointer-events-none"></div>
+                <div class="relative h-full bg-[#0A0A1F] border border-yellow-500/30 p-8 lg:p-10 rounded-3xl hover:border-yellow-500/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-2xl hover:transform hover:-translate-y-2">
+                    <div class="absolute inset-0 noise-bg"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-500 mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <iconify-icon icon="solar:wallet-money-linear" width="36" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl lg:text-3xl font-display font-medium text-white mb-4">Coûts Prohibitifs</h3>
+                        <p class="text-slate-400 leading-relaxed text-base">Les solutions internationales sont inabordables. Nous offrons des tarifs adaptés au pouvoir d'achat du marché local.</p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-2 text-yellow-400 text-sm font-medium relative z-10">
+                        <iconify-icon icon="solar:tag-price-linear"></iconify-icon> Optimisation Budget
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3 — Violet : Inadaptabilité -->
+            <div class="group relative reveal-item" style="transition-delay: 300ms;">
+                <div class="absolute inset-0 bg-gradient-to-b from-purple-500/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-2xl pointer-events-none"></div>
+                <div class="relative h-full bg-[#0A0A1F] border border-purple-500/30 p-8 lg:p-10 rounded-3xl hover:border-purple-500/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-2xl hover:transform hover:-translate-y-2">
+                    <div class="absolute inset-0 noise-bg"></div>
+                    <div class="relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-500 mb-6 group-hover:scale-110 transition-transform duration-500">
+                            <iconify-icon icon="solar:smartphone-linear" width="36" stroke-width="1.5"></iconify-icon>
+                        </div>
+                        <h3 class="text-2xl lg:text-3xl font-display font-medium text-white mb-4">Inadaptabilité</h3>
+                        <p class="text-slate-400 leading-relaxed text-base">Manque d'intégration des réalités locales (Low-data, Mobile Money). Nous comblons ce vide technologique.</p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/5 flex items-center gap-2 text-purple-400 text-sm font-medium relative z-10">
+                        <iconify-icon icon="solar:connection-linear"></iconify-icon> Solution 100% Locale
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- /section défis -->
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 bg-white/[0.02] relative z-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="text-3xl md:text-5xl font-display font-semibold text-white tracking-tight mb-4">Nos Solutions Complètes</h2>
+                        <p class="text-slate-400 max-w-lg">Une suite d'outils interconnectés pour propulser votre activité.</p>
+                    </div>
+                    <a href="#contact" class="text-brand-cyan hover:text-white transition-colors flex items-center gap-2 font-medium">
+                        Voir tous les services <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(250px,auto)]">
+                    <div class="md:col-span-2 glass glass-card rounded-3xl p-8 md:p-10 relative overflow-hidden group transition-all duration-300">
+                        <!-- Background Image Flottante -->
+                        <div class="absolute inset-0 z-0 opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                            <img src="./icons2.jpeg" alt="DigiPack Background" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="relative z-10">
+                            <div class="w-12 h-12 rounded-xl bg-brand-blue/20 flex items-center justify-center text-brand-cyan mb-6">
+                                <iconify-icon icon="solar:box-minimalistic-linear" width="28"></iconify-icon>
+                            </div>
+                            <h3 class="text-2xl font-semibold text-white mb-3">DigiPack - Tout-en-un</h3>
+                            <p class="text-slate-400 mb-6 max-w-md">Pack digitalisation complet pour PME : Site Web + App Mobile + Marketing + Branding + Formation.</p>
+                            <ul class="flex flex-wrap gap-3 mb-8">
+                                <li class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-white">Site Vitrine/E-com</li>
+                                <li class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-white">App Android/iOS</li>
+                                <li class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-white">Formation incluse</li>
+                            </ul>
+                            <div class="text-brand-cyan font-semibold">À partir de 500k FCFA</div>
+                        </div>
+                    </div>
+
+                    <div class="glass glass-card rounded-3xl p-8 md:p-10 relative overflow-hidden group">
+                        <div class="absolute inset-0 z-0 opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                            <img src="./icons3.jpeg" alt="DigiPack Background" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-bg to-brand-dark opacity-50"></div>
+                        <div class="relative z-10 h-full flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-purple-300 mb-6">
+                                <iconify-icon icon="solar:bolt-linear" width="28"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-semibold text-white mb-3">Automatisation & IA</h3>
+                            <p class="text-sm text-slate-400 mb-auto">Boostez votre productivité avec des Chatbots intelligents, l'analyse prédictive et l'automatisation de workflows.</p>
+                            <a href="#" class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-white hover:text-brand-cyan transition-colors">
+                                En savoir plus <iconify-icon icon="solar:arrow-right-up-linear"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="glass glass-card rounded-3xl p-8 md:p-10 group">
+                        <div class="absolute inset-0 z-0 opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                            <img src="./icons4.jpeg" alt="DigiPack Background" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-brand-green/20 flex items-center justify-center text-brand-green mb-6">
+                            <iconify-icon icon="solar:code-square-linear" width="28"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Dév. Applications</h3>
+                        <p class="text-sm text-slate-400">Solutions sur-mesure Web, Mobile, Desktop et Smart TV. Intégration des paiements mobiles locaux.</p>
+                    </div>
+
+                    <div class="glass glass-card rounded-3xl p-8 md:p-10 group">
+                        <div class="absolute inset-0 z-0 opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                            <img src="./icons5.jpeg" alt="DigiPack Background" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-300 mb-6">
+                            <iconify-icon icon="solar:palette-linear" width="28"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Design Graphique</h3>
+                        <p class="text-sm text-slate-400">Identité visuelle unique : Logos, Flyers, UX/UI et Motion Design pour marquer les esprits.</p>
+                    </div>
+
+                    <div class="glass glass-card rounded-3xl p-8 md:p-10 group md:col-span-1">
+                        <div class="absolute inset-0 z-0 opacity-15 group-hover:opacity-25 transition-opacity duration-500">
+                            <img src="./icons6.jpeg" alt="DigiPack Background" class="w-full h-full object-cover object-center">
+                        </div>
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center text-orange-300 mb-6">
+                            <iconify-icon icon="solar:chart-2-linear" width="28"></iconify-icon>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-3">Marketing Digital</h3>
+                        <p class="text-sm text-slate-400">SEO, Facebook Ads, Stratégie de contenu. +50% de ventes en moyenne.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="py-24 max-w-5xl mx-auto px-6 relative z-10">
+            <h2 class="text-3xl md:text-5xl font-display font-semibold text-white tracking-tight mb-20 text-center">Notre Méthodologie Agile</h2>
+            
+            <div class="relative ml-4 md:ml-1/2 md:-translate-x-px space-y-24">
+                
+                <div class="absolute left-0 md:left-1/2 top-4 bottom-0 w-px bg-white/10 -translate-x-1/2 h-full z-0"></div>
+                <div class="absolute left-0 md:left-1/2 top-4 w-px bg-gradient-to-b from-brand-cyan via-brand-blue to-brand-green -translate-x-1/2 z-0 timeline-line-fill" id="timelineLine"></div>
+
+                <div class="relative pl-12 md:pl-0 reveal-item group" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 left-0 md:left-1/2 -translate-x-[5px] md:-translate-x-[5px] w-[11px] h-[11px] rounded-full bg-brand-bg border-2 border-brand-cyan shadow-[0_0_10px_rgba(0,212,255,0.5)] z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="md:grid md:grid-cols-2 md:gap-20 items-start">
+                        <div class="md:text-right md:order-1 pr-4">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-brand-cyan transition-colors">1. Audit & Découverte</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Analyse approfondie de vos besoins et définition des objectifs. <br><span class="text-brand-cyan">Livrable :</span> Cahier des charges précis.</p>
+                        </div>
+                        <div class="hidden md:block md:order-2 pl-4">
+                            <span class="text-6xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent">01</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-12 md:pl-0 reveal-item group" style="transition-delay: 300ms;">
+                    <div class="absolute top-0 left-0 md:left-1/2 -translate-x-[5px] md:-translate-x-[5px] w-[11px] h-[11px] rounded-full bg-brand-bg border-2 border-brand-blue z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="md:grid md:grid-cols-2 md:gap-20 items-start">
+                        <div class="hidden md:block md:text-right md:order-1 pr-4">
+                            <span class="text-6xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent">02</span>
+                        </div>
+                        <div class="md:order-2 pl-4">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-brand-blue transition-colors">2. Conception & Design</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Création des wireframes et maquettes UX/UI interactives. <br><span class="text-brand-blue">Validation visuelle</span> avant le moindre code.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-12 md:pl-0 reveal-item group" style="transition-delay: 500ms;">
+                    <div class="absolute top-0 left-0 md:left-1/2 -translate-x-[5px] md:-translate-x-[5px] w-[11px] h-[11px] rounded-full bg-brand-bg border-2 border-brand-green z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="md:grid md:grid-cols-2 md:gap-20 items-start">
+                        <div class="md:text-right md:order-1 pr-4">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-brand-green transition-colors">3. Développement Agile</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Cycles de développement (sprints) avec démos hebdomadaires. <br><span class="text-brand-green">Technologies</span> réactives et robustes.</p>
+                        </div>
+                        <div class="hidden md:block md:order-2 pl-4">
+                            <span class="text-6xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent">03</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative pl-12 md:pl-0 reveal-item group" style="transition-delay: 700ms;">
+                    <div class="absolute top-0 left-0 md:left-1/2 -translate-x-[5px] md:-translate-x-[5px] w-[11px] h-[11px] rounded-full bg-brand-bg border-2 border-white z-10 group-hover:scale-125 transition-transform duration-300"></div>
+                    <div class="md:grid md:grid-cols-2 md:gap-20 items-start">
+                        <div class="hidden md:block md:text-right md:order-1 pr-4">
+                            <span class="text-6xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-transparent">04</span>
+                        </div>
+                        <div class="md:order-2 pl-4">
+                            <h3 class="text-2xl font-semibold text-white mb-3 group-hover:text-white transition-colors">4. Déploiement & Formation</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Mise en ligne sécurisée et formation de vos équipes pour <br><span class="text-white">une autonomie totale.</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="py-24 bg-white/[0.02] relative z-10">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-display font-semibold text-white tracking-tight mb-4">Tarification Transparente</h2>
+                    <p class="text-slate-400">Investissez dans la qualité à un prix adapté au marché camerounais.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="glass p-8 rounded-3xl border border-white/5 hover:border-white/20 transition-all flex flex-col">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-slate-300">Starter</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-bold text-white">200k</span>
+                                <span class="text-sm text-slate-500">FCFA</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-2">Pour freelances & artisans.</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> Site Web Vitrine (5 pages)
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> Logo Professionnel
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> SEO de base
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> Hébergement 1 an
+                            </li>
+                        </ul>
+                        <a href="#contact" class="w-full py-3 rounded-xl border border-white/10 text-white font-medium hover:bg-white/5 text-center transition-colors">Choisir Starter</a>
+                    </div>
+
+                    <div class="relative p-8 rounded-3xl bg-brand-blue/10 border border-brand-blue/50 flex flex-col transform md:-translate-y-4">
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 px-4 py-1 bg-brand-blue text-white text-xs font-bold rounded-full uppercase tracking-wider">Populaire</div>
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-brand-cyan">Business</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-bold text-white">800 k</span>
+                                <span class="text-sm text-slate-500">FCFA</span>
+                            </div>
+                            <p class="text-sm text-slate-400 mt-2">Pour PME en croissance.</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-sm text-white">
+                                <iconify-icon icon="solar:check-circle-bold" class="text-brand-cyan"></iconify-icon> Site E-commerce / Avancé
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-white">
+                                <iconify-icon icon="solar:check-circle-bold" class="text-brand-cyan"></iconify-icon> App Mobile (iOS + Android)
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-white">
+                                <iconify-icon icon="solar:check-circle-bold" class="text-brand-cyan"></iconify-icon> Marketing Digital (3 mois)
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-white">
+                                <iconify-icon icon="solar:check-circle-bold" class="text-brand-cyan"></iconify-icon> Chatbot IA intégré
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-white">
+                                <iconify-icon icon="solar:check-circle-bold" class="text-brand-cyan"></iconify-icon> Formation Complète
+                            </li>
+                        </ul>
+                        <a href="#contact" class="w-full py-3 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-bold text-center hover:opacity-90 transition-opacity shadow-lg shadow-brand-blue/20">Choisir Business</a>
+                    </div>
+
+                    <div class="glass p-8 rounded-3xl border border-white/5 hover:border-white/20 transition-all flex flex-col">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-slate-300">Enterprise</h3>
+                            <div class="mt-4 flex items-baseline gap-1">
+                                <span class="text-3xl font-bold text-white">1.5M</span>
+                                <span class="text-sm text-slate-500">FCFA</span>
+                            </div>
+                            <p class="text-sm text-slate-500 mt-2">Pour Startups & Grandes PME.</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1">
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> Plateforme SaaS / ERP Custom
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> Automatisation IA Complète
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> Apps Native Desktop & Mobile
+                            </li>
+                            <li class="flex items-center gap-3 text-sm text-slate-300">
+                                <iconify-icon icon="solar:check-circle-linear" class="text-brand-green"></iconify-icon> Support Dédié 24/7
+                            </li>
+                        </ul>
+                        <a href="#contact" class="w-full py-3 rounded-xl border border-white/10 text-white font-medium hover:bg-white/5 text-center transition-colors">Nous Contacter</a>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <button class="text-sm text-brand-cyan hover:text-white underline decoration-dashed underline-offset-4 transition-colors">Utiliser notre calculateur de devis interactif</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SECTION PORTFOLIO — Projets Réalisés
+             ===================================================== -->
+        <section id="portfolio" class="py-24 max-w-7xl mx-auto px-6 relative z-10">
+
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal-item">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-cyan/10 border border-brand-cyan/20 text-xs font-medium text-brand-cyan mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan"></span>
+                        Nos Réalisations
+                    </div>
+                    <h2 class="text-3xl md:text-5xl font-display font-semibold text-white tracking-tight mb-3">
+                        Projets qui parlent <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-green">d'eux-mêmes.</span>
+                    </h2>
+                    <p class="text-slate-400 max-w-lg">150+ projets livrés. Voici une sélection de nos meilleurs travaux.</p>
+                </div>
+                <a href="#contact" class="flex-shrink-0 group flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 border border-white/10 text-sm font-medium text-white hover:border-brand-cyan/50 hover:bg-brand-cyan/10 transition-all">
+                    Démarrer votre projet
+                    <iconify-icon icon="solar:arrow-right-linear" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap gap-3 mb-10" id="portfolioFilters">
+                <button onclick="portfolioFilter('all')" data-filter="all" class="portfolio-filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-brand-cyan text-brand-dark border border-brand-cyan">
+                    Tous les projets
+                </button>
+                <button onclick="portfolioFilter('web')" data-filter="web" class="portfolio-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white/5 border border-white/10 text-slate-400 hover:border-white/30 hover:text-white">
+                    <iconify-icon icon="solar:global-linear" class="inline mr-1"></iconify-icon> Web & E-commerce
+                </button>
+                <button onclick="portfolioFilter('mobile')" data-filter="mobile" class="portfolio-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white/5 border border-white/10 text-slate-400 hover:border-white/30 hover:text-white">
+                    <iconify-icon icon="solar:smartphone-linear" class="inline mr-1"></iconify-icon> Mobile
+                </button>
+                <button onclick="portfolioFilter('design')" data-filter="design" class="portfolio-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white/5 border border-white/10 text-slate-400 hover:border-white/30 hover:text-white">
+                    <iconify-icon icon="solar:palette-linear" class="inline mr-1"></iconify-icon> Design
+                </button>
+                <button onclick="portfolioFilter('ia')" data-filter="ia" class="portfolio-filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white/5 border border-white/10 text-slate-400 hover:border-white/30 hover:text-white">
+                    <iconify-icon icon="solar:bolt-linear" class="inline mr-1"></iconify-icon> IA & Automation
+                </button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+
+                <!-- PROJECT 1 — Web -->
+                <div class="portfolio-card group relative rounded-3xl overflow-hidden border border-white/5 bg-[#0A0A1F] hover:border-brand-cyan/30 transition-all duration-500 cursor-pointer"
+                     data-category="web"
+                     onclick="portfolioOpenModal(0)">
+                    <!-- Image / Visual -->
+                    <div class="relative h-52 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-blue/40 via-[#0A0A1F] to-brand-cyan/20 group-hover:scale-105 transition-transform duration-700"></div>
+                        <!-- SVG Mockup Web -->
+                        <svg class="absolute inset-0 w-full h-full opacity-60 group-hover:opacity-80 transition-opacity duration-500" viewBox="0 0 400 208" fill="none">
+                            <rect x="40" y="20" width="320" height="168" rx="8" fill="#0D1B35" stroke="#1E5CA8" stroke-width="1"/>
+                            <rect x="40" y="20" width="320" height="26" rx="8" fill="#1E5CA8" opacity="0.6"/>
+                            <circle cx="56" cy="33" r="4" fill="#FF5F57"/>
+                            <circle cx="70" cy="33" r="4" fill="#FEBC2E"/>
+                            <circle cx="84" cy="33" r="4" fill="#28C840"/>
+                            <rect x="110" y="28" width="160" height="10" rx="5" fill="#0A0A1F" opacity="0.5"/>
+                            <rect x="56" y="60" width="130" height="8" rx="4" fill="#00D4FF" opacity="0.7"/>
+                            <rect x="56" y="76" width="200" height="5" rx="2.5" fill="#334155" opacity="0.8"/>
+                            <rect x="56" y="88" width="170" height="5" rx="2.5" fill="#334155" opacity="0.5"/>
+                            <rect x="56" y="100" width="140" height="5" rx="2.5" fill="#334155" opacity="0.4"/>
+                            <rect x="56" y="120" width="80" height="28" rx="14" fill="#00D4FF" opacity="0.9"/>
+                            <rect x="210" y="52" width="130" height="110" rx="8" fill="#1E3A5F" opacity="0.6" stroke="#1E5CA8" stroke-width="0.5"/>
+                            <rect x="218" y="60" width="114" height="70" rx="4" fill="#0A1628" opacity="0.8"/>
+                            <circle cx="275" cy="95" r="20" fill="#1E5CA8" opacity="0.4"/>
+                            <path d="M265 95 L280 88 L280 102 Z" fill="#00D4FF" opacity="0.9"/>
+                        </svg>
+                        <!-- Overlay on hover -->
+                        <div class="absolute inset-0 bg-brand-cyan/0 group-hover:bg-brand-cyan/5 transition-colors duration-300 flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <iconify-icon icon="solar:arrow-right-up-linear" width="20" class="text-white"></iconify-icon>
+                            </div>
+                        </div>
+                        <!-- Category badge -->
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-blue/80 backdrop-blur-sm border border-brand-cyan/20 text-xs font-medium text-brand-cyan">Web</div>
+                    </div>
+                    <!-- Content -->
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-lg font-display font-semibold text-white group-hover:text-brand-cyan transition-colors">Boutique AfroDigi</h3>
+                            <span class="text-xs text-slate-500 mt-0.5">2024</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Plateforme e-commerce complète avec paiement Mobile Money (Orange, MTN), gestion des stocks et tableau de bord analytique.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Next.js</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Mobile Money</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 2 — Mobile -->
+                <div class="portfolio-card group relative rounded-3xl overflow-hidden border border-white/5 bg-[#0A0A1F] hover:border-purple-500/30 transition-all duration-500 cursor-pointer"
+                     data-category="mobile"
+                     onclick="portfolioOpenModal(1)">
+                    <div class="relative h-52 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/40 via-[#0A0A1F] to-pink-900/20 group-hover:scale-105 transition-transform duration-700"></div>
+                        <svg class="absolute inset-0 w-full h-full opacity-60 group-hover:opacity-80 transition-opacity duration-500" viewBox="0 0 400 208" fill="none">
+                            <rect x="155" y="10" width="90" height="188" rx="16" fill="#1a0a2e" stroke="#7c3aed" stroke-width="1"/>
+                            <rect x="163" y="26" width="74" height="148" rx="6" fill="#0f0520"/>
+                            <rect x="169" y="34" width="62" height="12" rx="6" fill="#7c3aed" opacity="0.6"/>
+                            <rect x="169" y="52" width="40" height="6" rx="3" fill="#a78bfa" opacity="0.8"/>
+                            <rect x="169" y="64" width="55" height="5" rx="2.5" fill="#334155" opacity="0.7"/>
+                            <rect x="169" y="74" width="48" height="5" rx="2.5" fill="#334155" opacity="0.5"/>
+                            <rect x="169" y="92" width="62" height="38" rx="6" fill="#1e1035" stroke="#7c3aed" stroke-width="0.5"/>
+                            <circle cx="200" cy="111" r="12" fill="#7c3aed" opacity="0.4"/>
+                            <rect x="169" y="140" width="28" height="20" rx="6" fill="#7c3aed" opacity="0.7"/>
+                            <rect x="202" y="140" width="29" height="20" rx="6" fill="#1e1035" stroke="#7c3aed" stroke-width="0.5" opacity="0.7"/>
+                            <circle cx="200" cy="183" r="6" fill="#7c3aed" opacity="0.5"/>
+                            <!-- Second phone shadow -->
+                            <rect x="260" y="30" width="80" height="155" rx="14" fill="#1a0a2e" stroke="#7c3aed" stroke-width="0.5" opacity="0.4"/>
+                            <rect x="60" y="30" width="80" height="155" rx="14" fill="#1a0a2e" stroke="#7c3aed" stroke-width="0.5" opacity="0.4"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-purple-500/0 group-hover:bg-purple-500/5 transition-colors duration-300 flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <iconify-icon icon="solar:arrow-right-up-linear" width="20" class="text-white"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-purple-900/80 backdrop-blur-sm border border-purple-500/20 text-xs font-medium text-purple-300">Mobile</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-lg font-display font-semibold text-white group-hover:text-purple-300 transition-colors">SantéCam App</h3>
+                            <span class="text-xs text-slate-500 mt-0.5">2024</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Application de télémédecine mobile reliant patients et médecins au Cameroun. Consultations vidéo, ordonnances numériques et suivi médical.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Flutter</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Firebase</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">WebRTC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 3 — Design -->
+                <div class="portfolio-card group relative rounded-3xl overflow-hidden border border-white/5 bg-[#0A0A1F] hover:border-pink-500/30 transition-all duration-500 cursor-pointer"
+                     data-category="design"
+                     onclick="portfolioOpenModal(2)">
+                    <div class="relative h-52 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-pink-900/30 via-[#0A0A1F] to-orange-900/20 group-hover:scale-105 transition-transform duration-700"></div>
+                        <svg class="absolute inset-0 w-full h-full opacity-70 group-hover:opacity-90 transition-opacity duration-500" viewBox="0 0 400 208" fill="none">
+                            <!-- Logo showcase -->
+                            <rect x="30" y="20" width="155" height="80" rx="10" fill="#1a0a0f" stroke="#db2777" stroke-width="0.5"/>
+                            <circle cx="107" cy="60" r="25" fill="#db2777" opacity="0.2"/>
+                            <path d="M90 60 Q107 35 124 60 Q107 85 90 60Z" fill="#db2777" opacity="0.7"/>
+                            <rect x="215" y="20" width="155" height="80" rx="10" fill="#1a0a0f" stroke="#f97316" stroke-width="0.5"/>
+                            <rect x="235" y="45" width="50" height="8" rx="4" fill="#f97316" opacity="0.9"/>
+                            <rect x="235" y="58" width="35" height="5" rx="2.5" fill="#f97316" opacity="0.5"/>
+                            <rect x="300" y="38" width="55" height="55" rx="8" fill="#f97316" opacity="0.15"/>
+                            <path d="M320 56 L340 65 L320 74 Z" fill="#f97316" opacity="0.8"/>
+                            <!-- Flyer mockup -->
+                            <rect x="30" y="112" width="100" height="76" rx="8" fill="#1a0a0f" stroke="#db2777" stroke-width="0.5"/>
+                            <rect x="36" y="118" width="88" height="40" rx="4" fill="#db2777" opacity="0.2"/>
+                            <rect x="42" y="126" width="50" height="6" rx="3" fill="#db2777" opacity="0.8"/>
+                            <rect x="42" y="137" width="70" height="4" rx="2" fill="#334155" opacity="0.6"/>
+                            <rect x="42" y="168" width="40" height="14" rx="7" fill="#db2777" opacity="0.7"/>
+                            <rect x="145" y="112" width="225" height="76" rx="8" fill="#1a0a0f" stroke="#f97316" stroke-width="0.5"/>
+                            <rect x="155" y="120" width="100" height="60" rx="6" fill="#f97316" opacity="0.1"/>
+                            <rect x="270" y="122" width="90" height="6" rx="3" fill="#f97316" opacity="0.7"/>
+                            <rect x="270" y="133" width="70" height="4" rx="2" fill="#334155" opacity="0.5"/>
+                            <rect x="270" y="142" width="80" height="4" rx="2" fill="#334155" opacity="0.4"/>
+                            <rect x="270" y="158" width="50" height="18" rx="9" fill="#f97316" opacity="0.7"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-pink-500/0 group-hover:bg-pink-500/5 transition-colors duration-300 flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <iconify-icon icon="solar:arrow-right-up-linear" width="20" class="text-white"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-pink-900/80 backdrop-blur-sm border border-pink-500/20 text-xs font-medium text-pink-300">Design</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-lg font-display font-semibold text-white group-hover:text-pink-300 transition-colors">Identité Visuelle Mboa Food</h3>
+                            <span class="text-xs text-slate-500 mt-0.5">2023</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Création complète de l'identité visuelle d'un restaurant local : logo, charte graphique, menus, packaging et supports de communication.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Figma</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Illustrator</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Branding</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 4 — IA -->
+                <div class="portfolio-card group relative rounded-3xl overflow-hidden border border-white/5 bg-[#0A0A1F] hover:border-brand-green/30 transition-all duration-500 cursor-pointer"
+                     data-category="ia"
+                     onclick="portfolioOpenModal(3)">
+                    <div class="relative h-52 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-900/30 via-[#0A0A1F] to-teal-900/20 group-hover:scale-105 transition-transform duration-700"></div>
+                        <svg class="absolute inset-0 w-full h-full opacity-60 group-hover:opacity-80 transition-opacity duration-500" viewBox="0 0 400 208" fill="none">
+                            <!-- Chat UI -->
+                            <rect x="30" y="15" width="340" height="178" rx="12" fill="#071a10" stroke="#00FF99" stroke-width="0.5"/>
+                            <rect x="30" y="15" width="340" height="40" rx="12" fill="#0a2a18" opacity="0.8"/>
+                            <circle cx="55" cy="35" r="14" fill="#00FF99" opacity="0.2"/>
+                            <iconify-icon icon="solar:bolt-linear"></iconify-icon>
+                            <rect x="76" y="27" width="70" height="7" rx="3.5" fill="#00FF99" opacity="0.7"/>
+                            <rect x="76" y="38" width="45" height="5" rx="2.5" fill="#334155" opacity="0.5"/>
+                            <circle cx="355" cy="35" r="8" fill="#00FF99" opacity="0.3"/>
+                            <!-- Chat bubbles -->
+                            <rect x="42" y="68" width="160" height="28" rx="14" rx-top-left="4" fill="#0a2a18" stroke="#00FF99" stroke-width="0.5"/>
+                            <rect x="46" y="76" width="100" height="5" rx="2.5" fill="#00FF99" opacity="0.6"/>
+                            <rect x="46" y="84" width="80" height="4" rx="2" fill="#334155" opacity="0.4"/>
+                            <rect x="198" y="108" width="170" height="32" rx="16" fill="#00FF99" opacity="0.15"/>
+                            <rect x="206" y="116" width="120" height="5" rx="2.5" fill="#00FF99" opacity="0.8"/>
+                            <rect x="206" y="125" width="90" height="4" rx="2" fill="#00FF99" opacity="0.5"/>
+                            <rect x="42" y="152" width="220" height="28" rx="14" fill="#0a2a18" stroke="#00FF99" stroke-width="0.5"/>
+                            <rect x="46" y="160" width="150" height="5" rx="2.5" fill="#00FF99" opacity="0.6"/>
+                            <rect x="46" y="169" width="100" height="4" rx="2" fill="#334155" opacity="0.4"/>
+                            <!-- Typing indicator -->
+                            <circle cx="286" cy="166" r="3" fill="#00FF99" opacity="0.8"/>
+                            <circle cx="298" cy="166" r="3" fill="#00FF99" opacity="0.5"/>
+                            <circle cx="310" cy="166" r="3" fill="#00FF99" opacity="0.3"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-green-500/0 group-hover:bg-green-500/5 transition-colors duration-300 flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <iconify-icon icon="solar:arrow-right-up-linear" width="20" class="text-white"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-green-900/80 backdrop-blur-sm border border-brand-green/20 text-xs font-medium text-brand-green">IA & Automation</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-lg font-display font-semibold text-white group-hover:text-brand-green transition-colors">ChatBot AgriConnect</h3>
+                            <span class="text-xs text-slate-500 mt-0.5">2024</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Assistant IA en français et langues locales pour les agriculteurs camerounais. Conseils agronomiques, météo et mise en relation avec acheteurs.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">OpenAI</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">FastAPI</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">WhatsApp API</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 5 — Web -->
+                <div class="portfolio-card group relative rounded-3xl overflow-hidden border border-white/5 bg-[#0A0A1F] hover:border-brand-cyan/30 transition-all duration-500 cursor-pointer"
+                     data-category="web"
+                     onclick="portfolioOpenModal(4)">
+                    <div class="relative h-52 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-brand-dark/60 via-[#0A0A1F] to-brand-blue/20 group-hover:scale-105 transition-transform duration-700"></div>
+                        <svg class="absolute inset-0 w-full h-full opacity-60 group-hover:opacity-80 transition-opacity duration-500" viewBox="0 0 400 208" fill="none">
+                            <!-- Dashboard UI -->
+                            <rect x="20" y="10" width="360" height="188" rx="12" fill="#071228" stroke="#1E5CA8" stroke-width="0.5"/>
+                            <rect x="20" y="10" width="80" height="188" rx="12" fill="#0a1a3a" opacity="0.8"/>
+                            <rect x="20" y="10" width="80" height="188" rx="0" fill="#0a1a3a" opacity="0.8"/>
+                            <rect x="20" y="10" width="80" height="188" rx="12" fill="transparent"/>
+                            <circle cx="60" cy="38" r="16" fill="#1E5CA8" opacity="0.3"/>
+                            <rect x="40" y="64" width="40" height="6" rx="3" fill="#1E5CA8" opacity="0.6"/>
+                            <rect x="40" y="80" width="40" height="5" rx="2.5" fill="#334155" opacity="0.5"/>
+                            <rect x="40" y="93" width="40" height="5" rx="2.5" fill="#334155" opacity="0.4"/>
+                            <rect x="40" y="106" width="40" height="5" rx="2.5" fill="#334155" opacity="0.3"/>
+                            <!-- KPI cards -->
+                            <rect x="112" y="22" width="80" height="44" rx="8" fill="#0d1e40" stroke="#1E5CA8" stroke-width="0.5"/>
+                            <rect x="202" y="22" width="80" height="44" rx="8" fill="#0d1e40" stroke="#1E5CA8" stroke-width="0.5"/>
+                            <rect x="292" y="22" width="75" height="44" rx="8" fill="#0d1e40" stroke="#1E5CA8" stroke-width="0.5"/>
+                            <rect x="120" y="30" width="35" height="5" rx="2.5" fill="#00D4FF" opacity="0.8"/>
+                            <rect x="120" y="40" width="50" height="8" rx="4" fill="white" opacity="0.6"/>
+                            <rect x="210" y="30" width="35" height="5" rx="2.5" fill="#00FF99" opacity="0.8"/>
+                            <rect x="210" y="40" width="50" height="8" rx="4" fill="white" opacity="0.6"/>
+                            <rect x="300" y="30" width="35" height="5" rx="2.5" fill="#f97316" opacity="0.8"/>
+                            <rect x="300" y="40" width="50" height="8" rx="4" fill="white" opacity="0.6"/>
+                            <!-- Chart -->
+                            <rect x="112" y="78" width="175" height="108" rx="8" fill="#0d1e40" stroke="#1E5CA8" stroke-width="0.5"/>
+                            <polyline points="125,165 145,140 165,150 185,125 205,130 225,110 245,120 265,100 278,108" stroke="#00D4FF" stroke-width="2" fill="none"/>
+                            <path d="M125,165 L145,140 L165,150 L185,125 L205,130 L225,110 L245,120 L265,100 L278,108 L278,170 L125,170Z" fill="#00D4FF" opacity="0.1"/>
+                            <!-- Table -->
+                            <rect x="297" y="78" width="70" height="108" rx="8" fill="#0d1e40" stroke="#1E5CA8" stroke-width="0.5"/>
+                            <rect x="303" y="86" width="58" height="5" rx="2.5" fill="#1E5CA8" opacity="0.7"/>
+                            <rect x="303" y="98" width="58" height="4" rx="2" fill="#334155" opacity="0.5"/>
+                            <rect x="303" y="108" width="58" height="4" rx="2" fill="#334155" opacity="0.4"/>
+                            <rect x="303" y="118" width="58" height="4" rx="2" fill="#334155" opacity="0.3"/>
+                        </svg>
+                        <div class="absolute inset-0 group-hover:bg-brand-cyan/5 transition-colors duration-300 flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <iconify-icon icon="solar:arrow-right-up-linear" width="20" class="text-white"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-blue/80 backdrop-blur-sm border border-brand-cyan/20 text-xs font-medium text-brand-cyan">Web</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-lg font-display font-semibold text-white group-hover:text-brand-cyan transition-colors">Dashboard RH — CamLogistique</h3>
+                            <span class="text-xs text-slate-500 mt-0.5">2023</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Système de gestion RH avec suivi des présences, paie automatique et rapports analytiques pour une entreprise de 200+ employés.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">React</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Django</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROJECT 6 — Mobile -->
+                <div class="portfolio-card group relative rounded-3xl overflow-hidden border border-white/5 bg-[#0A0A1F] hover:border-yellow-500/30 transition-all duration-500 cursor-pointer"
+                     data-category="mobile"
+                     onclick="portfolioOpenModal(5)">
+                    <div class="relative h-52 overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-yellow-900/30 via-[#0A0A1F] to-amber-900/20 group-hover:scale-105 transition-transform duration-700"></div>
+                        <svg class="absolute inset-0 w-full h-full opacity-60 group-hover:opacity-80 transition-opacity duration-500" viewBox="0 0 400 208" fill="none">
+                            <!-- Map App UI -->
+                            <rect x="135" y="8" width="130" height="192" rx="18" fill="#1a1200" stroke="#f59e0b" stroke-width="1"/>
+                            <rect x="143" y="24" width="114" height="152" rx="6" fill="#0f0a00"/>
+                            <!-- Map background -->
+                            <rect x="143" y="24" width="114" height="100" rx="6" fill="#1a1200"/>
+                            <line x1="143" y1="56" x2="257" y2="56" stroke="#f59e0b" stroke-width="0.3" opacity="0.3"/>
+                            <line x1="143" y1="88" x2="257" y2="88" stroke="#f59e0b" stroke-width="0.3" opacity="0.3"/>
+                            <line x1="175" y1="24" x2="175" y2="124" stroke="#f59e0b" stroke-width="0.3" opacity="0.3"/>
+                            <line x1="215" y1="24" x2="215" y2="124" stroke="#f59e0b" stroke-width="0.3" opacity="0.3"/>
+                            <!-- Route -->
+                            <path d="M160 110 Q185 90 200 70 Q215 50 230 45" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-dasharray="4 2"/>
+                            <!-- Pin -->
+                            <circle cx="230" cy="45" r="7" fill="#f59e0b" opacity="0.9"/>
+                            <circle cx="230" cy="45" r="3" fill="white"/>
+                            <circle cx="160" cy="110" r="5" fill="#f59e0b" opacity="0.5"/>
+                            <!-- List items below map -->
+                            <rect x="149" y="132" width="102" height="10" rx="5" fill="#f59e0b" opacity="0.5"/>
+                            <rect x="149" y="148" width="80" height="6" rx="3" fill="#334155" opacity="0.6"/>
+                            <rect x="149" y="158" width="60" height="6" rx="3" fill="#334155" opacity="0.4"/>
+                            <rect x="149" y="168" width="90" height="10" rx="5" fill="#f59e0b" opacity="0.25"/>
+                            <circle cx="200" cy="188" r="5" fill="#f59e0b" opacity="0.4"/>
+                        </svg>
+                        <div class="absolute inset-0 group-hover:bg-yellow-500/5 transition-colors duration-300 flex items-center justify-center">
+                            <div class="opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <iconify-icon icon="solar:arrow-right-up-linear" width="20" class="text-white"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-yellow-900/80 backdrop-blur-sm border border-yellow-500/20 text-xs font-medium text-yellow-300">Mobile</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="text-lg font-display font-semibold text-white group-hover:text-yellow-300 transition-colors">YaoundéExpress — Livraison</h3>
+                            <span class="text-xs text-slate-500 mt-0.5">2024</span>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Application de livraison à domicile avec tracking GPS en temps réel, paiement OM/MTN Money et gestion de flotte pour livreurs.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">React Native</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Node.js</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/5 text-xs text-slate-400 border border-white/5">Google Maps</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /.grid -->
+
+            <!-- Load more -->
+            <div class="flex justify-center mt-12">
+                <button class="group flex items-center gap-3 px-8 py-3.5 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 hover:border-brand-cyan/40 transition-all">
+                    <iconify-icon icon="solar:refresh-linear" class="group-hover:rotate-180 transition-transform duration-500"></iconify-icon>
+                    Voir plus de projets
+                </button>
+            </div>
+
+        </section>
+        <!-- /section portfolio -->
+
+        <!-- MODAL PORTFOLIO -->
+        <div id="portfolioModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 pointer-events-none opacity-0 transition-all duration-300">
+            <!-- Backdrop -->
+            <div id="portfolioModalBackdrop" class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="portfolioCloseModal()"></div>
+            <!-- Panel -->
+            <div class="relative z-10 w-full max-w-2xl bg-[#0A0A1F] border border-white/10 rounded-3xl overflow-hidden shadow-2xl transform scale-95 transition-all duration-300" id="portfolioModalPanel">
+                <!-- Modal image -->
+                <div id="portfolioModalImg" class="relative h-64 overflow-hidden"></div>
+                <!-- Modal content -->
+                <div class="p-8">
+                    <div class="flex items-start justify-between mb-4">
+                        <div>
+                            <span id="portfolioModalBadge" class="inline-block px-3 py-1 rounded-full text-xs font-medium mb-3"></span>
+                            <h3 id="portfolioModalTitle" class="text-2xl font-display font-semibold text-white"></h3>
+                        </div>
+                        <button onclick="portfolioCloseModal()" class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white hover:bg-white/10 transition-colors flex-shrink-0 mt-1">
+                            <iconify-icon icon="solar:close-linear" width="18"></iconify-icon>
+                        </button>
+                    </div>
+                    <p id="portfolioModalDesc" class="text-slate-400 leading-relaxed mb-6"></p>
+                    <div id="portfolioModalResults" class="grid grid-cols-3 gap-4 mb-6 p-5 rounded-2xl bg-white/[0.02] border border-white/5"></div>
+                    <div class="flex flex-wrap gap-2 mb-8" id="portfolioModalTags"></div>
+                    <div class="flex gap-4">
+                        <a href="#contact" onclick="portfolioCloseModal()" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-semibold text-center hover:opacity-90 transition-opacity">
+                            Projet similaire ? Contactez-nous
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <section class="py-24 max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-display font-semibold text-white tracking-tight mb-4">L'Équipe de Direction</h2>
+            </div>
+            <div class="flex flex-col md:flex-row justify-center gap-8">
+                <div class="glass p-6 rounded-3xl flex items-center gap-6 max-w-md">
+                    <div class="w-20 h-20 rounded-full bg-slate-800 border border-white/10 overflow-hidden flex-shrink-0">
+                        <div class="w-full h-full bg-gradient-to-br from-brand-blue to-slate-900 flex items-center justify-center text-white font-display text-xl">MT</div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">Miguel Tchemou</h3>
+                        <p class="text-brand-cyan text-sm mb-2">CEO & Co-Founder | IT Expert</p>
+                        <p class="text-xs text-slate-400">Expert développement full-stack, IA & Architecture logicielle.</p>
+                        <a href="#" class="inline-block mt-2 text-slate-500 hover:text-white"><iconify-icon icon="logos:linkedin-icon"></iconify-icon></a>
+                    </div>
+                </div>
+                <div class="glass p-6 rounded-3xl flex items-center gap-6 max-w-md">
+                    <div class="w-20 h-20 rounded-full bg-slate-800 border border-white/10 overflow-hidden flex-shrink-0">
+                        <div class="w-full h-full bg-gradient-to-br from-brand-green to-slate-900 flex items-center justify-center text-white font-display text-xl">PT</div>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">Pagnol Tchemou</h3>
+                        <p class="text-brand-cyan text-sm mb-2">CEO & Co-Founder | Marketing</p>
+                        <p class="text-xs text-slate-400">Spécialiste gestion de projets agiles & stratégies marketing.</p>
+                        <a href="#" class="inline-block mt-2 text-slate-500 hover:text-white"><iconify-icon icon="logos:linkedin-icon"></iconify-icon></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-white/[0.02] border-t border-white/5 relative z-10">
+            <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16">
+                
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-display font-semibold text-white tracking-tight mb-6">Parlons de votre projet</h2>
+                    <p class="text-slate-400 mb-10 text-lg">Remplissez le formulaire, nous vous répondons sous 24h avec une stratégie adaptée.</p>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-brand-cyan border border-white/10">
+                                <iconify-icon icon="solar:map-point-linear" width="20"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium">Siège Social</h4>
+                                <p class="text-slate-400 text-sm">Yaoundé, Cameroun</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-brand-cyan border border-white/10">
+                                <iconify-icon icon="solar:phone-calling-linear" width="20"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium">Téléphone</h4>
+                                <p class="text-slate-400 text-sm">+33651892320</p>
+                                <p class="text-slate-400 text-sm">+237686310161</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-brand-cyan border border-white/10">
+                                <iconify-icon icon="solar:letter-linear" width="20"></iconify-icon>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-medium">Email</h4>
+                                <p class="text-slate-400 text-sm"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3e5d51504a5f5d4a7e5952515c5f524a5d565b53514b105d5153">globaltchemou@gmail.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" class="glass p-8 rounded-3xl border border-white/10 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-medium text-slate-400 uppercase">Nom Complet</label>
+                            <input type="text" name="from_name" placeholder="John Doe" class="w-full bg-brand-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-cyan transition-colors placeholder:text-white/20" required>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-medium text-slate-400 uppercase">Téléphone</label>
+                            <input type="tel" name="phone" placeholder="+237..." class="w-full bg-brand-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-cyan transition-colors placeholder:text-white/20">
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-slate-400 uppercase">Email</label>
+                        <input type="email" name="from_email" placeholder="john@company.com" class="w-full bg-brand-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-cyan transition-colors placeholder:text-white/20" required>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-slate-400 uppercase">Type de projet</label>
+                        <div class="relative">
+                            <select name="project_type" class="w-full bg-brand-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-cyan transition-colors appearance-none">
+                                <option>DigiPack (Tout-en-un)</option>
+                                <option>Site Web / E-commerce</option>
+                                <option>Application Mobile</option>
+                                <option>Automatisation & IA</option>
+                                <option>Design Graphique</option>
+                                <option>Marketing Digital</option>
+                            </select>
+                            <iconify-icon icon="solar:alt-arrow-down-linear" class="absolute right-4 top-1/2 -translate-y-1/2 text-white pointer-events-none"></iconify-icon>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-medium text-slate-400 uppercase">Description</label>
+                        <textarea name="message" rows="4" placeholder="Parlez-nous de vos objectifs..." class="w-full bg-brand-bg/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-brand-cyan transition-colors placeholder:text-white/20"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-blue to-brand-cyan text-white font-bold hover:shadow-[0_0_20px_rgba(0,212,255,0.3)] transition-all flex items-center justify-center gap-2">
+                        <span id="btnText">Envoyer ma demande</span>
+                        <iconify-icon id="btnIcon" icon="solar:plain-3-bold"></iconify-icon>
+                    </button>
+                    <p class="text-xs text-center text-slate-500">En cliquant, vous acceptez notre politique de confidentialité.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-[#050510] pt-20 pb-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="md:col-span-1">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center text-white">
+                            <iconify-icon icon="solar:globus-linear" width="20"></iconify-icon>
+                        </div>
+                        <span class="text-lg font-display font-semibold text-white">Global Tchemou</span>
+                    </a>
+                    <p class="text-sm text-slate-500 mb-6">
+                        Digital Solutions & Design For All. Révolutionner la digitalisation au Cameroun.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-slate-400 hover:text-brand-cyan transition-colors"><iconify-icon icon="logos:facebook" width="20"></iconify-icon></a>
+                        <a href="#" class="text-slate-400 hover:text-brand-cyan transition-colors"><iconify-icon icon="logos:linkedin-icon" width="20"></iconify-icon></a>
+                        <a href="#" class="text-slate-400 hover:text-brand-cyan transition-colors"><iconify-icon icon="logos:instagram-icon" width="20"></iconify-icon></a>
+                        <a href="#" class="text-slate-400 hover:text-brand-cyan transition-colors"><iconify-icon icon="logos:whatsapp-icon" width="20"></iconify-icon></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-medium mb-6">Services</h4>
+                    <ul class="space-y-3 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">DigiPack</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Développement Web</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Apps Mobiles</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">IA & Automatisation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-medium mb-6">Entreprise</h4>
+                    <ul class="space-y-3 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">À Propos</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Portfolio</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Carrières</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-medium mb-6">Légal</h4>
+                    <ul class="space-y-3 text-sm text-slate-500">
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Mentions Légales</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">Confidentialité</a></li>
+                        <li><a href="#" class="hover:text-brand-cyan transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-slate-600">© 2025 Global Tchemou SARL. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         CHAT WIDGET
+         ===================================================== -->
+    <div id="chatWidget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+
+        <!-- Chat Window -->
+        <div id="chatWindow"
+             class="w-[340px] bg-[#0A0A1F] border border-white/10 rounded-3xl overflow-hidden shadow-[0_0_60px_rgba(0,0,0,0.6)] flex flex-col"
+             style="height:480px; opacity:0; transform:translateY(16px) scale(0.95); pointer-events:none; transition: opacity 0.3s ease, transform 0.3s ease;">
+
+            <!-- Header -->
+            <div class="flex items-center gap-3 px-5 py-4 bg-gradient-to-r from-brand-dark to-[#0d1b3e] border-b border-white/5 flex-shrink-0">
+                <div class="relative">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center text-white flex-shrink-0">
+                        <iconify-icon icon="solar:globus-linear" width="20"></iconify-icon>
+                    </div>
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-brand-green rounded-full border-2 border-[#0A0A1F]"></span>
+                </div>
+                <div class="flex-1">
+                    <div class="text-sm font-display font-semibold text-white">Global Tchemou</div>
+                    <div class="text-xs text-brand-green flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brand-green inline-block"></span>
+                        En ligne · Répond en &lt; 5 min
+                    </div>
+                </div>
+                <button onclick="chatToggle()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-all">
+                    <iconify-icon icon="solar:close-linear" width="16"></iconify-icon>
+                </button>
+            </div>
+
+            <!-- Messages area -->
+            <div id="chatMessages" class="flex-1 overflow-y-auto px-4 py-5 space-y-4 scrollbar-hide" style="scroll-behavior:smooth">
+                <!-- Welcome message -->
+                <div class="flex items-end gap-2">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-br from-brand-blue to-brand-cyan flex items-center justify-center flex-shrink-0 mb-0.5">
+                        <iconify-icon icon="solar:globus-linear" width="13"></iconify-icon>
+                    </div>
+                    <div class="max-w-[80%]">
+                        <div class="bg-white/5 border border-white/5 rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-200 leading-relaxed">
+                            👋 Bonjour ! Je suis l'assistant de <strong class="text-brand-cyan">Global Tchemou</strong>.<br>Comment puis-je vous aider aujourd'hui ?
+                        </div>
+                        <div class="text-[10px] text-slate-500 mt-1 ml-1">À l'instant</div>
+                    </div>
+                </div>
+                <!-- Quick replies -->
+                <div id="chatQuickReplies" class="flex flex-wrap gap-2 pl-9">
+                    <button onclick="chatQuickReply('💻 Site web')"  class="chat-qr-btn px-3 py-1.5 rounded-full border border-brand-cyan/30 text-brand-cyan text-xs hover:bg-brand-cyan/10 transition-colors">💻 Site web</button>
+                    <button onclick="chatQuickReply('📱 App mobile')" class="chat-qr-btn px-3 py-1.5 rounded-full border border-brand-cyan/30 text-brand-cyan text-xs hover:bg-brand-cyan/10 transition-colors">📱 App mobile</button>
+                    <button onclick="chatQuickReply('🤖 IA & Chatbot')" class="chat-qr-btn px-3 py-1.5 rounded-full border border-brand-cyan/30 text-brand-cyan text-xs hover:bg-brand-cyan/10 transition-colors">🤖 IA & Chatbot</button>
+                    <button onclick="chatQuickReply('💰 Tarifs')" class="chat-qr-btn px-3 py-1.5 rounded-full border border-brand-cyan/30 text-brand-cyan text-xs hover:bg-brand-cyan/10 transition-colors">💰 Tarifs</button>
+                </div>
+            </div>
+
+            <!-- Input area -->
+            <div class="px-4 py-4 border-t border-white/5 flex-shrink-0">
+                <div class="flex items-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-4 py-2.5 focus-within:border-brand-cyan/40 transition-colors">
+                    <input
+                        id="chatInput"
+                        type="text"
+                        placeholder="Écrivez un message…"
+                        class="flex-1 bg-transparent text-sm text-white placeholder:text-slate-500 outline-none"
+                        onkeydown="if(event.key==='Enter') chatSend()"
+                    >
+                    <button onclick="chatSend()" class="w-8 h-8 rounded-xl bg-brand-cyan text-brand-dark flex items-center justify-center hover:bg-white transition-colors flex-shrink-0">
+                        <iconify-icon icon="solar:plain-3-bold" width="15"></iconify-icon>
+                    </button>
+                </div>
+                <p class="text-[10px] text-slate-600 text-center mt-2">Propulsé par Global Tchemou · Yaoundé, CM</p>
+            </div>
+        </div>
+
+        <!-- Toggle Button -->
+        <button id="chatToggleBtn" onclick="chatToggle()"
+                class="relative w-14 h-14 rounded-full bg-brand-cyan text-brand-dark flex items-center justify-center shadow-[0_0_20px_rgba(0,212,255,0.4)] hover:scale-110 transition-transform">
+            <iconify-icon id="chatIcon" icon="solar:chat-round-dots-bold" width="28"></iconify-icon>
+            <!-- Notification dot -->
+            <span id="chatDot" class="absolute top-1 right-1 w-3.5 h-3.5 bg-brand-green rounded-full border-2 border-brand-bg animate-pulse"></span>
+        </button>
+
+    </div>
+
+    <style>
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .chat-msg-user {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .chat-msg-user .bubble {
+            background: linear-gradient(135deg, #1E5CA8, #00D4FF22);
+            border: 1px solid rgba(0,212,255,0.2);
+            border-radius: 16px;
+            border-bottom-right-radius: 4px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #e2e8f0;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+        .chat-msg-bot {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .chat-msg-bot .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1E5CA8, #00D4FF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .chat-msg-bot .bubble {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #cbd5e1;
+            max-width: 80%;
+            line-height: 1.6;
+        }
+        .chat-typing span {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #00D4FF;
+            display: inline-block;
+            animation: chatBounce 1.2s infinite;
+        }
+        .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+        .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes chatBounce {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            30% { transform: translateY(-5px); opacity: 1; }
+        }
+    </style>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // ============================================================
+    //  PORTFOLIO — Filtres & Modale
+    // ============================================================
+
+    const portfolioProjects = [
+        {
+            title: "Boutique AfroDigi",
+            category: "web",
+            categoryLabel: "Web & E-commerce",
+            badgeColor: "bg-brand-blue/80 border-brand-cyan/20 text-brand-cyan",
+            year: "2024",
+            description: "Plateforme e-commerce complète dédiée aux artisans et PME camerounaises. Intégration native des paiements Mobile Money (Orange Money & MTN Money), gestion avancée des stocks avec alertes automatiques, et tableau de bord analytique temps réel pour suivre ventes et tendances. Solution hébergée localement pour des performances optimales.",
+            tags: ["Next.js", "Node.js", "Mobile Money", "PostgreSQL", "Redis", "Tailwind"],
+            results: [
+                { value: "+340%", label: "Ventes en ligne" },
+                { value: "2.4s", label: "Temps de chargement" },
+                { value: "98%", label: "Uptime garanti" }
+            ]
+        },
+        {
+            title: "SantéCam App",
+            category: "mobile",
+            categoryLabel: "Mobile",
+            badgeColor: "bg-purple-900/80 border-purple-500/20 text-purple-300",
+            year: "2024",
+            description: "Application de télémédecine mobile reliant patients et médecins au Cameroun. Fonctionnalités : consultations vidéo HD, ordonnances numériques sécurisées, suivi médical longitudinal, partage de résultats d'analyses et pharmacie partenaire intégrée. Interface disponible en français, anglais et Pidgin.",
+            tags: ["Flutter", "Firebase", "WebRTC", "Stripe", "FastAPI", "Python"],
+            results: [
+                { value: "5k+", label: "Utilisateurs actifs" },
+                { value: "120+", label: "Médecins partenaires" },
+                { value: "4.8★", label: "Note Play Store" }
+            ]
+        },
+        {
+            title: "Identité Visuelle Mboa Food",
+            category: "design",
+            categoryLabel: "Design",
+            badgeColor: "bg-pink-900/80 border-pink-500/20 text-pink-300",
+            year: "2023",
+            description: "Création complète de l'identité visuelle d'un restaurant local spécialisé en cuisine camerounaise moderne. Livraisons : logo principal + déclinaisons, charte graphique détaillée, menus imprimés et numériques, packaging des plats à emporter, signalétique intérieure, profils réseaux sociaux et templates de communication.",
+            tags: ["Figma", "Adobe Illustrator", "Photoshop", "Branding", "Motion Design"],
+            results: [
+                { value: "×3", label: "Notoriété" },
+                { value: "12", label: "Livrables créatifs" },
+                { value: "100%", label: "Client satisfait" }
+            ]
+        },
+        {
+            title: "ChatBot AgriConnect",
+            category: "ia",
+            categoryLabel: "IA & Automation",
+            badgeColor: "bg-green-900/80 border-brand-green/20 text-brand-green",
+            year: "2024",
+            description: "Assistant IA conversationnel multilingue (français, anglais, Fulfuldé, Bassa) pour les agriculteurs camerounais. Accessible via WhatsApp sans connexion internet permanente. Conseils agronomiques personnalisés, prévisions météo locales, détection de maladies des cultures par photo, et mise en relation directe avec acheteurs et coopératives.",
+            tags: ["OpenAI GPT-4", "FastAPI", "WhatsApp Business API", "MongoDB", "n8n", "Python"],
+            results: [
+                { value: "8k+", label: "Agriculteurs aidés" },
+                { value: "4 langues", label: "Multilingue" },
+                { value: "-60%", label: "Perte de récoltes" }
+            ]
+        },
+        {
+            title: "Dashboard RH — CamLogistique",
+            category: "web",
+            categoryLabel: "Web & E-commerce",
+            badgeColor: "bg-brand-blue/80 border-brand-cyan/20 text-brand-cyan",
+            year: "2023",
+            description: "Système de gestion des ressources humaines sur mesure pour une entreprise de transport & logistique de 200+ employés. Modules : pointage biométrique, calcul automatique des paies avec retenues CNPS/IRPP, gestion des congés, organigramme interactif, formation et évaluations de performance. Rapports exports PDF/Excel.",
+            tags: ["React", "Django REST", "PostgreSQL", "Docker", "Celery", "Redis"],
+            results: [
+                { value: "-80%", label: "Temps de paie" },
+                { value: "200+", label: "Employés gérés" },
+                { value: "0", label: "Erreurs de paie" }
+            ]
+        },
+        {
+            title: "YaoundéExpress — Livraison",
+            category: "mobile",
+            categoryLabel: "Mobile",
+            badgeColor: "bg-yellow-900/80 border-yellow-500/20 text-yellow-300",
+            year: "2024",
+            description: "Super-app de livraison à domicile pour Yaoundé & Douala. Tracking GPS temps réel des livreurs, paiement intégré OM/MTN/Wave, gestion de flotte avec optimisation d'itinéraires, notifications push, historique des commandes et système de notation client. Application livreur dédiée avec gestion des gains.",
+            tags: ["React Native", "Node.js", "Google Maps API", "Socket.io", "MongoDB", "Redis"],
+            results: [
+                { value: "1200+", label: "Livraisons/mois" },
+                { value: "35 min", label: "Délai moyen" },
+                { value: "4.7★", label: "App Store" }
+            ]
+        }
+    ];
+
+    // -- Filter --
+    function portfolioFilter(cat) {
+        const cards = document.querySelectorAll('.portfolio-card');
+        const btns  = document.querySelectorAll('.portfolio-filter-btn');
+
+        btns.forEach(btn => {
+            if (btn.dataset.filter === cat) {
+                btn.classList.add('bg-brand-cyan', 'text-brand-dark', 'border-brand-cyan');
+                btn.classList.remove('bg-white/5', 'border-white/10', 'text-slate-400');
+            } else {
+                btn.classList.remove('bg-brand-cyan', 'text-brand-dark', 'border-brand-cyan');
+                btn.classList.add('bg-white/5', 'border-white/10', 'text-slate-400');
+            }
+        });
+
+        cards.forEach(card => {
+            const match = cat === 'all' || card.dataset.category === cat;
+            card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            if (match) {
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+                card.style.display = '';
+            } else {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    if (card.dataset.category !== cat && cat !== 'all') {
+                        card.style.display = 'none';
+                    }
+                }, 300);
+            }
+        });
+    }
+
+    // -- Modal --
+    function portfolioOpenModal(idx) {
+        const p   = portfolioProjects[idx];
+        const m   = document.getElementById('portfolioModal');
+        const panel = document.getElementById('portfolioModalPanel');
+
+        document.getElementById('portfolioModalTitle').textContent = p.title;
+        document.getElementById('portfolioModalDesc').textContent  = p.description;
+
+        const badge = document.getElementById('portfolioModalBadge');
+        badge.textContent = p.categoryLabel;
+        badge.className = `inline-block px-3 py-1 rounded-full text-xs font-medium mb-3 border ${p.badgeColor}`;
+
+        // Inject the same SVG from the card into the modal image area
+        const imgEl = document.getElementById('portfolioModalImg');
+        const srcCard = document.querySelector(`.portfolio-card[onclick="portfolioOpenModal(${idx})"] .relative.h-52`);
+        imgEl.innerHTML = srcCard ? srcCard.innerHTML : '';
+        // Remove the hover overlay arrow from modal
+        const arrow = imgEl.querySelector('.opacity-0');
+        if (arrow) arrow.remove();
+
+        // Results
+        const resultsEl = document.getElementById('portfolioModalResults');
+        resultsEl.innerHTML = p.results.map(r => `
+            <div class="text-center">
+                <div class="text-2xl font-display font-bold text-white">${r.value}</div>
+                <div class="text-xs text-slate-400 mt-1">${r.label}</div>
+            </div>
+        `).join('');
+
+        // Tags
+        document.getElementById('portfolioModalTags').innerHTML =
+            p.tags.map(t => `<span class="px-3 py-1 rounded-full bg-white/5 text-xs text-slate-300 border border-white/10">${t}</span>`).join('');
+
+        // Show
+        m.classList.remove('pointer-events-none', 'opacity-0');
+        m.classList.add('pointer-events-auto', 'opacity-100');
+        panel.classList.remove('scale-95');
+        panel.classList.add('scale-100');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function portfolioCloseModal() {
+        const m   = document.getElementById('portfolioModal');
+        const panel = document.getElementById('portfolioModalPanel');
+        m.classList.add('opacity-0');
+        panel.classList.add('scale-95');
+        setTimeout(() => {
+            m.classList.add('pointer-events-none');
+            m.classList.remove('pointer-events-auto', 'opacity-100');
+            panel.classList.remove('scale-100');
+        }, 300);
+        document.body.style.overflow = '';
+    }
+
+    // Close modal on Escape
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') portfolioCloseModal(); });
+
+    // ============================================================
+    //  CARD STACK CAROUSEL — Vanilla JS, robuste & simple
+    // ============================================================
+    let cardStackCurrent = 0;
+    const CARD_TOTAL = 3;
+    let cardStackInterval = null;
+
+    function cardStackRender() {
+        const cards = document.querySelectorAll('.card-stack-item');
+        const dots  = document.querySelectorAll('[data-dot]');
+
+        cards.forEach(card => {
+            const idx = parseInt(card.dataset.card);
+            // Position relative au courant : 0 = devant, 1 = milieu, 2 = derrière
+            const pos = (idx - cardStackCurrent + CARD_TOTAL) % CARD_TOTAL;
+            card.dataset.pos = pos;
+        });
+
+        dots.forEach(dot => {
+            const idx = parseInt(dot.dataset.dot);
+            if (idx === cardStackCurrent) {
+                dot.className = 'h-3 rounded-full transition-all duration-300 bg-brand-cyan w-12 shadow-[0_0_10px_rgba(0,212,255,0.5)]';
+            } else {
+                dot.className = 'h-3 w-3 rounded-full transition-all duration-300 bg-white/20 hover:bg-white/40';
+            }
+        });
+    }
+
+    function cardStackGoTo(idx) {
+        cardStackCurrent = idx;
+        cardStackRender();
+    }
+
+    function cardStackNext() {
+        cardStackCurrent = (cardStackCurrent + 1) % CARD_TOTAL;
+        cardStackRender();
+    }
+
+    function cardStackPrev() {
+        cardStackCurrent = (cardStackCurrent - 1 + CARD_TOTAL) % CARD_TOTAL;
+        cardStackRender();
+    }
+
+    function cardStackStartAutoPlay() {
+        cardStackStopAutoPlay();
+        cardStackInterval = setInterval(cardStackNext, 4000);
+    }
+
+    function cardStackStopAutoPlay() {
+        if (cardStackInterval) clearInterval(cardStackInterval);
+    }
+
+    // Pause on hover
+    const stackSection = document.getElementById('cardStackSection');
+    if (stackSection) {
+        stackSection.addEventListener('mouseenter', cardStackStopAutoPlay);
+        stackSection.addEventListener('mouseleave', cardStackStartAutoPlay);
+    }
+
+    // Init
+    cardStackRender();
+    cardStackStartAutoPlay();
+
+
+    // ============================================================
+    //  SCROLL REVEAL
+    // ============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.2 };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-item').forEach(item => observer.observe(item));
+
+        const lineFill = document.getElementById('timelineLine');
+        if (lineFill) observer.observe(lineFill);
+
+
+        // ============================================================
+        //  GLOBE CANVAS
+        // ============================================================
+        const canvas = document.getElementById('globeCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        const GLOBE_RADIUS = 300;
+        const DOT_COUNT = 500;
+        const DOT_RADIUS = 1.5;
+        let rotation = 0;
+        let dots = [];
+
+        function resizeGlobe() {
+            const container = document.getElementById('globe-container');
+            width = container.offsetWidth;
+            height = container.offsetHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+
+        function createDots() {
+            dots = [];
+            const phi = Math.PI * (3 - Math.sqrt(5));
+            for (let i = 0; i < DOT_COUNT; i++) {
+                const y = 1 - (i / (DOT_COUNT - 1)) * 2;
+                const radius = Math.sqrt(1 - y * y);
+                const theta = phi * i;
+                dots.push({
+                    x: Math.cos(theta) * radius * GLOBE_RADIUS,
+                    y: y * GLOBE_RADIUS,
+                    z: Math.sin(theta) * radius * GLOBE_RADIUS
+                });
+            }
+        }
+
+        function animateGlobe() {
+            ctx.clearRect(0, 0, width, height);
+            const cx = width / 2;
+            const cy = height / 2;
+            rotation += 0.002;
+
+            dots.forEach(dot => {
+                const x = dot.x * Math.cos(rotation) - dot.z * Math.sin(rotation);
+                const z = dot.z * Math.cos(rotation) + dot.x * Math.sin(rotation);
+                const y = dot.y;
+                const scale = 800 / (800 - z);
+                const x2d = x * scale + cx;
+                const y2d = y * scale + cy;
+                const opacity = (z + GLOBE_RADIUS) / (2 * GLOBE_RADIUS);
+
+                if (scale > 0) {
+                    ctx.beginPath();
+                    ctx.arc(x2d, y2d, DOT_RADIUS * scale, 0, Math.PI * 2);
+                    ctx.fillStyle = z > 0
+                        ? `rgba(0, 212, 255, ${0.1 + (z / GLOBE_RADIUS) * 0.8})`
+                        : `rgba(30, 92, 168, ${0.1 + opacity * 0.3})`;
+                    ctx.fill();
+                }
+                 });
+            requestAnimationFrame(animateGlobe);
+        }
+
+        resizeGlobe();
+        window.addEventListener('resize', resizeGlobe);
+        createDots();
+        animateGlobe();
+    });
+
+    // ============================================================
+    //  CHAT WIDGET
+    // ============================================================
+    let chatOpen = false;
+
+    const chatResponses = {
+        'site web':    "Super ! 🌐 Nous créons des sites vitrine, e-commerce et sur-mesure. Nos forfaits commencent à <strong class='text-brand-cyan'>500k FCFA</strong>. Souhaitez-vous voir nos réalisations ou obtenir un devis ?",
+        'app mobile':  "📱 Nous développons des apps iOS & Android avec Flutter ou React Native, avec intégration Mobile Money. Dites-moi en plus sur votre idée !",
+        'ia':          "🤖 Nos solutions IA incluent chatbots intelligents, automatisation de processus et analyse de données. Déjà des milliers d'utilisateurs au Cameroun !",
+        'chatbot':     "🤖 Nos solutions IA incluent chatbots intelligents, automatisation de processus et analyse de données. Déjà des milliers d'utilisateurs au Cameroun !",
+        'tarif':       "💰 Nos tarifs sont adaptés au marché local :\n• Starter : <strong class='text-brand-cyan'>500k FCFA</strong>\n• Business : <strong class='text-brand-cyan'>1.5M FCFA</strong>\n• Enterprise : <strong class='text-brand-cyan'>5M+ FCFA</strong>\nVous voulez un devis personnalisé ?",
+        'prix':        "💰 Nos tarifs sont adaptés au marché local :\n• Starter : <strong class='text-brand-cyan'>500k FCFA</strong>\n• Business : <strong class='text-brand-cyan'>1.5M FCFA</strong>\n• Enterprise : <strong class='text-brand-cyan'>5M+ FCFA</strong>\nVous voulez un devis personnalisé ?",
+        'contact':     "📞 Vous pouvez nous joindre par :\n• WhatsApp : +237 6XX XX XX XX\n• Email : contact@globaltchemou.com\nOu remplissez le <a href='#contact' class='text-brand-cyan underline' onclick='chatToggle()'>formulaire de contact</a> !",
+        'bonjour':     "👋 Bonjour ! Ravi de vous accueillir. Comment puis-je vous aider aujourd'hui ?",
+        'bonsoir':     "🌙 Bonsoir ! On est disponibles même tard 😄 Que puis-je faire pour vous ?",
+        'merci':       "🙏 Avec plaisir ! N'hésitez pas si vous avez d'autres questions. Bonne journée !",
+        'marketing':   "📣 Nous proposons SEO, publicité Facebook/Google Ads et gestion de réseaux sociaux. En moyenne +50% de ventes pour nos clients !",
+        'design':      "🎨 Logos, charte graphique, UI/UX, flyers, affiches... Notre équipe créa est à votre service. Partagez votre vision !",
+        'devis':       "✅ Parfait ! Pour un devis précis, remplissez notre <a href='#contact' class='text-brand-cyan underline' onclick='chatToggle()'>formulaire de contact</a> ou dites-moi votre projet en quelques mots 👇",
+        'default':     "Merci pour votre message ! 🙏 Un de nos conseillers va vous répondre très rapidement. Pour une réponse immédiate, contactez-nous sur WhatsApp ou <a href='#contact' class='text-brand-cyan underline' onclick='chatToggle()'>remplissez le formulaire</a>."
+    };
+
+    function chatToggle() {
+        const win   = document.getElementById('chatWindow');
+        const icon  = document.getElementById('chatIcon');
+        const dot   = document.getElementById('chatDot');
+        chatOpen = !chatOpen;
+
+        if (chatOpen) {
+            win.style.opacity = '1';
+            win.style.transform = 'translateY(0) scale(1)';
+            win.style.pointerEvents = 'auto';
+            icon.setAttribute('icon', 'solar:close-linear');
+            dot.style.display = 'none';
+            // Scroll to bottom
+            setTimeout(() => {
+                const msgs = document.getElementById('chatMessages');
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 100);
+        } else {
+            win.style.opacity = '0';
+            win.style.transform = 'translateY(16px) scale(0.95)';
+            win.style.pointerEvents = 'none';
+            icon.setAttribute('icon', 'solar:chat-round-dots-bold');
+        }
+    }
+
+    function chatAddMessage(text, fromUser) {
+        const msgs = document.getElementById('chatMessages');
+
+        // Remove quick replies on first user message
+        if (fromUser) {
+            const qr = document.getElementById('chatQuickReplies');
+            if (qr) qr.remove();
+        }
+
+        const wrapper = document.createElement('div');
+
+        if (fromUser) {
+            wrapper.className = 'chat-msg-user';
+            wrapper.innerHTML = `<div class="bubble">${text}</div>`;
+        } else {
+            wrapper.className = 'chat-msg-bot';
+            wrapper.innerHTML = `
+                <div class="avatar"><iconify-icon icon="solar:globus-linear" width="13" style="color:white"></iconify-icon></div>
+                <div class="max-w-[80%]">
+                    <div class="bubble">${text}</div>
+                    <div style="font-size:10px;color:#475569;margin-top:4px;margin-left:4px">À l'instant</div>
+                </div>`;
+        }
+
+        msgs.appendChild(wrapper);
+        msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function chatShowTyping() {
+        const msgs = document.getElementById('chatMessages');
+        const el = document.createElement('div');
+        el.className = 'chat-msg-bot';
+        el.id = 'chatTyping';
+        el.innerHTML = `
+            <div class="avatar"><iconify-icon icon="solar:globus-linear" width="13" style="color:white"></iconify-icon></div>
+            <div class="bubble chat-typing" style="padding:12px 16px">
+                <span></span><span></span><span></span>
+            </div>`;
+        msgs.appendChild(el);
+        msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    function chatHideTyping() {
+        const el = document.getElementById('chatTyping');
+        if (el) el.remove();
+    }
+
+    function chatGetResponse(text) {
+        const lower = text.toLowerCase();
+        for (const [key, val] of Object.entries(chatResponses)) {
+            if (lower.includes(key)) return val;
+        }
+        return chatResponses['default'];
+    }
+
+    function chatSend() {
+        const input = document.getElementById('chatInput');
+        const text  = input.value.trim();
+        if (!text) return;
+
+        chatAddMessage(text, true);
+        input.value = '';
+
+        chatShowTyping();
+        setTimeout(() => {
+            chatHideTyping();
+            chatAddMessage(chatGetResponse(text), false);
+        }, 1000 + Math.random() * 600);
+    }
+
+    function chatQuickReply(text) {
+        const input = document.getElementById('chatInput');
+        input.value = text;
+        chatSend();
+    }
+
+    // ============================================================
+    //  EMAILJS - Form Submission
+    // ============================================================
+    (function() {
+        // Initialize EmailJS with your public key
+        // You'll need to get your public key from EmailJS dashboard
+        emailjs.init("5oZfh586gx_ufv0yk"); // Replace with your actual public key
+    })();
+
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        const btn = this.querySelector('button[type="submit"]');
+        const btnText = document.getElementById('btnText');
+        const btnIcon = document.getElementById('btnIcon');
+        
+        // Store original button state
+        const originalText = btnText.textContent;
+        const originalIcon = btnIcon.getAttribute('icon');
+        
+        // Show loading state
+        btn.disabled = true;
+        btnText.textContent = 'Envoi en cours...';
+        btnIcon.setAttribute('icon', 'solar:loader-2-bold');
+        btnIcon.classList.add('animate-spin');
+        
+        // Prepare template parameters
+        const templateParams = {
+            from_name: this.from_name.value,
+            from_email: this.from_email.value,
+            phone: this.phone.value || 'Non fourni',
+            project_type: this.project_type.value,
+            message: this.message.value
+        };
+        
+        // Send email using EmailJS
+        // Service ID: service_19r78dk (provided by user)
+        // Template ID: You need to create a template in EmailJS or use a default one
+        // For now, using a placeholder template ID - user needs to create one
+        emailjs.send('service_19r78dk', 'template_fezya1h', templateParams)
+            .then(function(response) {
+                console.log('SUCCESS!', response.status, response.text);
+                
+                // Show success state
+                btnText.textContent = 'Message envoyé !';
+                btnIcon.setAttribute('icon', 'solar:check-circle-bold');
+                btnIcon.classList.remove('animate-spin');
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+                
+                // Show success message
+                alert('Merci pour votre message ! Nous vous répondrons sous 24h.');
+                
+                // Reset button after 3 seconds
+                setTimeout(function() {
+                    btn.disabled = false;
+                    btnText.textContent = originalText;
+                    btnIcon.setAttribute('icon', originalIcon);
+                }, 3000);
+                
+            }, function(error) {
+                console.log('FAILED...', error);
+                
+                // Show error state
+                btnText.textContent = 'Erreur - Réessayer';
+                btnIcon.setAttribute('icon', 'solar:close-circle-bold');
+                btnIcon.classList.remove('animate-spin');
+                btn.disabled = false;
+                
+                alert('Une erreur est survenue. Veuillez réessayer ou nous contacter directement par WhatsApp.');
+            });
+    });
+
+    </script>
+<a href="https://wa.me/237653773492?text=Bonjour%20Global%20Tchemou%2C%20je%20souhaiterais%20discuter%20d%27un%20projet%20digital" 
+   target="_blank" 
+   rel="noopener noreferrer"
+   class="whatsapp-btn fixed bottom-24 right-6 z-[60] w-16 h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center hover:scale-110 hover:shadow-[0_0_30px_rgba(37,211,102,0.6)] transition-all duration-300">
+    <iconify-icon icon="logos:whatsapp-icon" width="36"></iconify-icon>
+</a>
+</body>
+</html>
